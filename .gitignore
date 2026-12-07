@@ -1,0 +1,38 @@
+# Node.js dependencies
+node_modules/
+
+# Environment variables and database credentials
+.env
+.env.*
+!.env.example
+
+# Flutter and Dart generated files
+**/build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+
+# Android generated files
+.gradle/
+local.properties
+
+# Android signing credentials
+key.properties
+*.jks
+*.keystore
+
+# Android Studio and IDE files
+.idea/
+*.iml
+
+# macOS system files
+.DS_Store
+
+# Log files
+*.log
+
+# Test coverage
+coverage/
