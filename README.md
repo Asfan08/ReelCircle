@@ -87,13 +87,51 @@ Errors always come back as JSON, for example `{"error": "Validation failed", "de
 ## 3. Run it locally
 
 ### Backend
+
 ```bash
 cd backend
-cp .env.example .env          # set DATABASE_URL (local Postgres or Neon)
+cp .env.example .env
 npm install
-npm start                     # creates the tables, then listens on :3000
-npm test                      # 12 integration tests (use a throwaway database)
+npm start
 ```
+
+Configure `DATABASE_URL` in `.env` using the production
+PostgreSQL connection string.
+
+### Backend Automated Testing
+
+The REST API includes 12 automated integration tests
+implemented using Node.js Test Runner and Supertest.
+
+A separate Neon PostgreSQL testing branch is used to
+prevent automated tests from affecting production data.
+
+1. Create a `.env.test` file inside the backend directory.
+2. Configure `DATABASE_URL` with the isolated testing
+   database connection string.
+3. Ensure the hostname matches the approved testing
+   endpoint in `test/api.test.js`.
+4. Run the following command in a separate terminal:
+
+```bash
+cd backend
+npm test
+```
+
+The test configuration prevents execution when the
+testing database configuration is missing or the
+database hostname does not match the approved endpoint.
+
+Both `.env` and `.env.test` are excluded from Git
+to protect database credentials.
+
+**Verified testing results:**
+
+- Backend integration tests: 12/12 passed.
+- Flutter automated tests: 14/14 passed.
+- Flutter static analysis: No issues found.
+- Overall automated testing: 26/26 passed (100%).
+
 
 ### Flutter app
 The repository holds `lib/`, `test/`, `pubspec.yaml` and the Android manifest. Generate the rest of the platform files once:

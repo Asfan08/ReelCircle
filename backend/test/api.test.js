@@ -1,7 +1,24 @@
 // Integration tests for the REST API (node:test + supertest + a real PostgreSQL).
 // Run with: npm test   (needs DATABASE_URL pointing at a throwaway database)
 process.env.NODE_ENV = 'test';
-require('dotenv').config({ quiet: true });
+
+const testEnv = require('dotenv').config({
+  path: '.env.test',
+  override: true,
+  quiet: true,
+});
+
+if (testEnv.error || !testEnv.parsed?.DATABASE_URL) {
+  throw new Error(
+    'Testing database is not configured. Create a .env.test file.'
+  );
+}
+
+const testHost = new URL(testEnv.parsed.DATABASE_URL).hostname;
+
+if (testHost !== 'ep-autumn-king-bemtijcw-pooler.c-9.us-east-2.aws.neon.tech') {
+  throw new Error('Tests must use the isolated testing database.');
+}
 
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
