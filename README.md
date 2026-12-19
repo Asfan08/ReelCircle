@@ -13,8 +13,7 @@ ReelCircle helps you decide *what* to watch and *who* to watch it with:
 ```
 reelcircle/
 ├── app/        Flutter app (Dart, Provider, MVVM, sqflite)
-├── backend/    Node.js + Express REST API (PostgreSQL)
-└── render.yaml One-click deploy config for Render
+└── backend/    Node.js + Express REST API (PostgreSQL), deployed on Vercel
 ```
 
 ---
@@ -33,9 +32,9 @@ reelcircle/
 │ SyncService ── push outbox / pull changes ──► ApiClient(http)│
 └──────────────────────────────────────────────┬──────────────┘
                                                │ HTTPS + JSON, X-Device-Id
-┌──────────────── Node.js / Express API ───────▼──────────────┐
+┌──────────── Node.js / Express API (Vercel) ──▼──────────────┐
 │ routes → controllers (validation, conflicts) → repositories │
-│                                       └──► PostgreSQL        │
+│                                       └──► PostgreSQL (Neon) │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -61,7 +60,7 @@ reelcircle/
 
 ## 2. REST API
 
-Base URL: `https://<your-service>.onrender.com/api`. Every request except `/health` needs an `X-Device-Id` header. The app generates one per install, so there is no login screen and each install sees only its own data.
+Base URL: `https://reel-circle-ivory.vercel.app/api`. Every request except `/health` needs an `X-Device-Id` header. The app generates one per install, so there is no login screen and each install sees only its own data.
 
 | Method | Endpoint | Purpose | Success |
 |---|---|---|---|
@@ -148,19 +147,24 @@ If `flutter create` replaced `android/app/src/main/AndroidManifest.xml`, restore
 
 ---
 
-## 4. Deploy (free) so the APK works anywhere
+## 4. Deployment (Vercel + Neon)
 
-1. **Database on Neon** (https://neon.tech): create a project and copy the connection string (`postgres://...sslmode=require`).
-2. **API on Render** (https://render.com):
-   - Choose New → Blueprint, pick your GitHub repo, and Render reads `render.yaml`.
-   - Paste the Neon string into the `DATABASE_URL` environment variable.
-   - Open `https://<service>.onrender.com/api/health` and check that it returns `{"status":"ok"}`.
+The live API is at **https://reel-circle-ivory.vercel.app/api**.
+Health check: https://reel-circle-ivory.vercel.app/api/health returns `{"status":"ok"}`.
+
+1. **Database on Neon** (https://neon.tech): the production branch holds the app's data.
+   A separate testing branch is used only by `npm test` (see *Backend Automated Testing*).
+2. **API on Vercel** (https://vercel.com): this GitHub repository is imported as a Vercel
+   project with `backend` as the root directory. `DATABASE_URL` (the Neon production
+   connection string) is set under **Settings → Environment Variables**.
+   Every push to `main` creates a new production deployment automatically.
 3. **Build the release APK** against the live API:
    ```bash
-   flutter build apk --release --dart-define=API_BASE_URL=https://<service>.onrender.com
+   cd app
+   flutter build apk --release --dart-define=API_BASE_URL=https://reel-circle-ivory.vercel.app
    # output: build/app/outputs/flutter-apk/app-release.apk
    ```
-> Render's free tier sleeps after 15 minutes of no traffic, and the first request can take about a minute. The app shows **Offline** until the server wakes up and then syncs on its own. Open the health URL in a browser just before your demo.
+   Leave no `/` at the end of the URL. The app's **Sync** tab shows which server it is using.
 
 ---
 

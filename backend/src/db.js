@@ -8,7 +8,7 @@ if (!connectionString) {
   throw new Error('DATABASE_URL is not set. Copy .env.example to .env and fill it in.');
 }
 
-// Hosted providers (Neon, Render, Supabase) require SSL; a local database does not.
+// Hosted providers (Neon, Vercel, Supabase) require SSL; a local database does not.
 const isLocal = /localhost|127\.0\.0\.1/.test(connectionString);
 
 const pool = new Pool({

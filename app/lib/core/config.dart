@@ -3,7 +3,7 @@
 /// The API address is passed in at build time so the same code works against a
 /// local server and the deployed one:
 ///   flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000
-///   flutter build apk --release --dart-define=API_BASE_URL=https://reelcircle-api.onrender.com
+///   flutter build apk --release --dart-define=API_BASE_URL=https://reel-circle-ivory.vercel.app
 class AppConfig {
   AppConfig._();
 
