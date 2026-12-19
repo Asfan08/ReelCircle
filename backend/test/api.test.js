@@ -16,7 +16,7 @@ if (testEnv.error || !testEnv.parsed?.DATABASE_URL) {
 
 const testHost = new URL(testEnv.parsed.DATABASE_URL).hostname;
 
-if (testHost !== 'ep-autumn-king-bemtijcw-pooler.c-9.us-east-2.aws.neon.tech') {
+if (testHost !== 'ep-falling-frost-be6nm83x-pooler.c-9.us-east-2.aws.neon.tech') {
   throw new Error('Tests must use the isolated testing database.');
 }
 
