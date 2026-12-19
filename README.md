@@ -16,6 +16,28 @@ reelcircle/
 └── backend/    Node.js + Express REST API (PostgreSQL), deployed on Vercel
 ```
 
+## Try it
+
+- **Android APK (release build):** [Download from Google Drive](https://drive.google.com/file/d/1y4qLT1-ztcpP2yaPrqQc6BQfFMmtfw_q/view?usp=sharing)
+  — enable *Install unknown apps* for your browser or Files app, then open the APK.
+- **Live API:** https://reel-circle-ivory.vercel.app/api/health
+- The app works without a connection; changes sync automatically when the network returns.
+  The first request after a quiet period can take a few seconds while the server starts.
+
+## Screenshots
+
+| Dashboard | Watchlist | Title detail |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/dashboard.jpg" width="220" alt="Dashboard with statistics, continue watching and the Mood Roulette shortcut"> | <img src="docs/screenshots/watchlist.jpg" width="220" alt="Watchlist with mood icons, status and progress rings"> | <img src="docs/screenshots/title-detail.jpg" width="220" alt="Title detail with episode progress, status chips and star rating"> |
+
+| Mood Roulette | Roulette result | Watch party |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/mood-roulette.jpg" width="220" alt="Mood Roulette with mood chips, time slider and wheel"> | <img src="docs/screenshots/roulette-result.jpg" width="220" alt="Roulette result sheet suggesting a title to watch"> | <img src="docs/screenshots/watch-party.jpg" width="220" alt="Watch party detail with countdown, guests and line-up"> |
+
+| Offline outbox | Conflict resolved | Dark mode |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/offline-outbox.jpg" width="220" alt="Sync screen offline with four changes waiting in the outbox"> | <img src="docs/screenshots/conflict-resolved.jpg" width="220" alt="Sync screen after a conflict was resolved"> | <img src="docs/screenshots/dark-mode.jpg" width="220" alt="Dashboard in dark mode"> |
+
 ---
 
 ## 1. Architecture
